@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built Not Broken | Resilience Apparel</title>
+<meta name="description" content="Built Not Broken is a Phoenix-built apparel brand for anyone rebuilding after the break. Resilience, redemption, and second chances — worn, not just worded.">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-2:#121110;
+    --bone:#f2efe8;
+    --bone-dim:#cfcabd;
+    --gold:#c9a14a;
+    --gold-bright:#e2bd6c;
+    --rust:#7a3328;
+    --rust-bright:#a8463a;
+    --line:rgba(242,239,232,0.12);
+    --maxw:1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--black);
+    color:var(--bone);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    line-height:1.02;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,10,10,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:var(--maxw);margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand-mark{display:flex;align-items:center;gap:10px;}
+  .brand-mark img{height:34px;width:auto;}
+  .brand-mark span{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:0.06em;text-transform:uppercase;}
+  .navlinks{display:flex;gap:32px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;}
+  .navlinks a{opacity:0.75;transition:opacity 0.2s, color 0.2s;position:relative;}
+  .navlinks a:hover{opacity:1;color:var(--gold-bright);}
+  .navlinks a:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+
+  .nav-cta{
+    border:1px solid var(--gold);
+    padding:9px 18px;
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+    transition:background 0.2s, color 0.2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--black);}
+
+  @media(max-width:760px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    position:relative;
+    padding:140px 28px 80px;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 18%, rgba(201,161,74,0.10), transparent 60%),
+      var(--black);
+  }
+
+  .hero-logo{
+    width:min(280px, 60vw);
+    margin-bottom:18px;
+    animation:rise 1s ease-out both;
+    filter:drop-shadow(0 0 40px rgba(201,161,74,0.12));
+  }
+
+  .eyebrow{
+    font-size:12px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--gold-bright);
+    margin-bottom:18px;
+    animation:rise 1s ease-out 0.1s both;
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem, 9vw, 6.4rem);
+    color:var(--bone);
+    animation:rise 1s ease-out 0.15s both;
+  }
+  .hero h1 .crack{
+    color:transparent;
+    background:linear-gradient(100deg, var(--gold) 0%, var(--gold-bright) 45%, var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;
+  }
+
+  .hero p{
+    max-width:600px;
+    margin:26px auto 0;
+    font-size:clamp(1rem, 2vw, 1.15rem);
+    color:var(--bone-dim);
+    animation:rise 1s ease-out 0.25s both;
+  }
+
+  .hero-actions{
+    display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;justify-content:center;
+    animation:rise 1s ease-out 0.35s both;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:15px 30px;
+    font-size:13px;letter-spacing:0.1em;text-transform:uppercase;
+    border:1px solid var(--gold);
+    transition:transform 0.2s, background 0.2s, color 0.2s;
+  }
+  .btn-solid{background:var(--gold);color:var(--black);}
+  .btn-solid:hover{background:var(--gold-bright);transform:translateY(-2px);}
+  .btn-ghost{color:var(--bone);}
+  .btn-ghost:hover{border-color:var(--bone);transform:translateY(-2px);}
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- SEAM DIVIDER (signature element) ---------- */
+  .seam{
+    position:relative;
+    height:64px;
+    width:100%;
+    overflow:hidden;
+  }
+  .seam svg{width:100%;height:100%;display:block;}
+  .seam path{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:1.5;
+    stroke-dasharray:4 3000;
+    stroke-dashoffset:0;
+    opacity:0.85;
+  }
+  .seam.in-view path{
+    animation:draw 1.8s ease-out forwards;
+  }
+  @keyframes draw{
+    from{stroke-dasharray: 4 3000;}
+    to{stroke-dasharray: 3000 0;}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:110px 0;position:relative;}
+  .label{
+    font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:16px;
+  }
+  .section-title{
+    font-size:clamp(2rem, 5vw, 3.2rem);
+    margin-bottom:28px;
+    max-width:820px;
+  }
+  .lede{
+    font-size:1.05rem;
+    color:var(--bone-dim);
+    max-width:680px;
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease-out, transform 0.7s ease-out;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--black-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .story-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;
+  }
+  .story-grid p{color:var(--bone-dim);margin-bottom:18px;font-size:1.02rem;}
+  .story-grid p strong{color:var(--bone);font-weight:600;}
+  .pull{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(1.5rem,3vw,2.1rem);
+    line-height:1.15;
+    color:var(--bone);
+    border-left:3px solid var(--gold);
+    padding-left:24px;
+  }
+  .pull span{color:var(--gold-bright);}
+
+  @media(max-width:820px){
+    .story-grid{grid-template-columns:1fr;gap:40px;}
+  }
+
+  /* ---------- PILLARS ---------- */
+  .pillars-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    margin-top:50px;
+    border:1px solid var(--line);
+  }
+  .pillar{
+    background:var(--black);
+    padding:42px 34px;
+  }
+  .pillar-num{
+    font-family:'Anton',sans-serif;
+    font-size:13px;
+    color:var(--gold);
+    letter-spacing:0.1em;
+    margin-bottom:18px;
+  }
+  .pillar h3{
+    font-size:1.4rem;
+    margin-bottom:14px;
+    color:var(--bone);
+  }
+  .pillar p{color:var(--bone-dim);font-size:0.95rem;}
+
+  @media(max-width:820px){
+    .pillars-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- PARTNER ---------- */
+  .partner{background:var(--black-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .partner-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;}
+  .partner-card{
+    border:1px solid var(--line);
+    padding:40px;
+    background:linear-gradient(150deg, rgba(201,161,74,0.06), transparent 60%);
+  }
+  .partner-card h3{font-size:1.1rem;color:var(--gold-bright);margin-bottom:10px;letter-spacing:0.04em;}
+  .partner-card p{color:var(--bone-dim);font-size:0.95rem;margin-bottom:0;}
+  .partner-card + .partner-card{margin-top:18px;}
+
+  @media(max-width:820px){
+    .partner-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{text-align:center;}
+  .contact .section-title{margin:0 auto 18px;}
+  .contact .lede{margin:0 auto 40px;}
+  .contact-actions{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:50px;}
+
+  .social-row{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;}
+  .social-row a{
+    font-size:13px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--bone-dim);
+    border-bottom:1px solid transparent;
+    padding-bottom:4px;
+    transition:color 0.2s, border-color 0.2s;
+  }
+  .social-row a:hover{color:var(--gold-bright);border-color:var(--gold-bright);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+  }
+  .footer-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  .footer-row img{height:26px;}
+  footer p{font-size:12px;color:var(--bone-dim);letter-spacing:0.04em;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="brand-mark" aria-label="Built Not Broken home">
+      <img src="assets/logo-icon.png" alt="Built Not Broken crest">
+      <span>Built&nbsp;Not&nbsp;Broken</span>
+    </a>
+    <div class="navlinks">
+      <a href="#story">Story</a>
+      <a href="#pillars">What We Stand For</a>
+      <a href="#partner">Partner With Us</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get In Touch</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img src="assets/logo-hero.png" alt="Built Not Broken logo — crowned BB mark" class="hero-logo">
+    <p class="eyebrow">Phoenix, Arizona</p>
+    <h1>Built <span class="crack">Not</span> Broken</h1>
+    <p>Apparel for the ones still standing. Built Not Broken is a Phoenix-grown brand for anyone rebuilding their life after the break — worn as a statement, not just worded as one.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-solid">Partner With BNB</a>
+      <a href="#story" class="btn btn-ghost">Our Story</a>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true">
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+      <path d="M0,32 L180,32 L210,8 L240,52 L270,32 L420,32 L450,18 L480,46 L510,32 L700,32 L730,10 L760,50 L790,32 L980,32 L1010,20 L1040,44 L1070,32 L1200,32"/>
+    </svg>
+  </div>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <p class="label reveal">The Story</p>
+      <h2 class="section-title reveal">Every crack tells you where the gold goes.</h2>
+      <div class="story-grid">
+        <div class="reveal">
+          <p><strong>Built Not Broken started with a simple truth:</strong> getting knocked down isn't the story. What you build after is.</p>
+          <p>This brand exists for people rebuilding — after prison, after addiction, after loss, after whatever tried to define them. We make apparel that carries that message into the world, on the backs of people actually living it.</p>
+          <p>We're not selling an aesthetic. We're putting a name on something real: resilience, redemption, and the belief that your worst chapter doesn't get the last word.</p>
+        </div>
+        <div class="pull reveal">
+          You weren't <span>broken</span>.<br>
+          You were <span>built</span> — <br>
+          piece by piece, scar by scar.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="wrap">
+      <p class="label reveal">What We Stand For</p>
+      <h2 class="section-title reveal">Three things this brand doesn't compromise on.</h2>
+      <div class="pillars-grid reveal">
+        <div class="pillar">
+          <p class="pillar-num">01</p>
+          <h3>Real Stories</h3>
+          <p>Every drop, every collab, every piece of content comes from real rebuilding — not a marketing angle. We talk about reentry, recovery, and second chances because we live near it, not because it sells.</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">02</p>
+          <h3>No Stigma</h3>
+          <p>BNB exists to chip away at the shame attached to having a past. The people wearing this brand are proof that a record, a relapse, or a rock bottom isn't a life sentence.</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">03</p>
+          <h3>Built With Community</h3>
+          <p>We grow through real partnerships — local brands, local events, local people — not ad spend. If it doesn't build something real for the community, we don't do it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true">
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+      <path d="M0,32 L150,32 L180,50 L210,14 L240,32 L500,32 L530,46 L560,18 L590,32 L850,32 L880,12 L910,48 L940,32 L1200,32"/>
+    </svg>
+  </div>
+
+  <section class="partner" id="partner">
+    <div class="wrap">
+      <div class="partner-grid">
+        <div class="reveal">
+          <p class="label">Partner With Us</p>
+          <h2 class="section-title">A brand partnership that actually means something.</h2>
+          <p class="lede">We're actively looking for the right brands, events, and communities to build alongside — not just logo swaps. If your audience values real stories and real culture, we've probably got something worth building together.</p>
+        </div>
+        <div class="reveal">
+          <div class="partner-card">
+            <h3>Vendor &amp; Event Partnerships</h3>
+            <p>BNB at your event means apparel with a story your crowd can actually connect to — not just another booth.</p>
+          </div>
+          <div class="partner-card">
+            <h3>Co-Branded Drops</h3>
+            <p>Limited pieces built around shared values, shared audiences, and a story worth telling on both sides.</p>
+          </div>
+          <div class="partner-card">
+            <h3>Community &amp; Advocacy</h3>
+            <p>If your mission touches reentry, recovery, or second chances, we want to talk — that's the whole reason BNB exists.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="label reveal">Get In Touch</p>
+      <h2 class="section-title reveal">Let's build something.</h2>
+      <p class="lede reveal">Whether it's a vendor spot, a collab, or just a conversation — reach out. We move fast and we keep it real.</p>
+      <div class="contact-actions reveal">
+        <a href="mailto:hello@builtnotbrokenllc.com" class="btn btn-solid">Email BNB</a>
+        <a href="https://builtnotbrokenllc.com" class="btn btn-ghost">Visit Main Site</a>
+      </div>
+      <div class="social-row reveal">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <img src="assets/logo-icon.png" alt="Built Not Broken crest">
+    <p>&copy; <span id="year"></span> Built Not Broken LLC — Phoenix, AZ. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, {threshold: 0.15});
+
+  document.querySelectorAll('.reveal, .seam').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
